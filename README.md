@@ -75,7 +75,7 @@ To click through without a Claude key: `npx tsx scripts/fake-claude.ts 8787`, th
 
 ## Deploy to Netlify
 
-1. **Add new site → Import an existing project → GitHub → sehatjobs/p360-cv-builder**.
+1. **Add new site → Import an existing project → GitHub → sehatjobs/p360-nurse-cv**.
 2. Leave the build settings (they come from `netlify.toml`) and click **Deploy**.
 3. **Site configuration → Environment variables**, add `ANTHROPIC_API_KEY` (tick "Contains secret values") and
    `P360_PASSCODE`, then **Deploys → Trigger deploy**.
