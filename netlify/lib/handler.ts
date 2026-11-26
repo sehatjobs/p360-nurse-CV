@@ -66,6 +66,14 @@ export function friendlyError(err: unknown): string {
   return 'Something went wrong reading this CV. Please try again.'
 }
 
+/** The JSON object in Claude's reply, even if it is wrapped in a code fence or a sentence. */
+export function parseJsonObject(text: string): unknown {
+  const start = text.indexOf('{')
+  const end = text.lastIndexOf('}')
+  if (start < 0 || end <= start) throw new Error('No JSON object in the reply')
+  return JSON.parse(text.slice(start, end + 1))
+}
+
 export async function handle(req: Request, env: Env): Promise<Response> {
   if (req.method !== 'POST') return fail(405, 'Use POST.')
 
@@ -113,8 +121,10 @@ export async function handle(req: Request, env: Env): Promise<Response> {
             max_tokens: 32000,
             betas: ['server-side-fallback-2026-07-01'],
             fallbacks: 'default',
-            output_config: { effort: 'medium', format: { type: 'json_schema', schema: EXTRACTION_SCHEMA } },
-            system: SYSTEM_PROMPT,
+            // No strict json_schema format: the P360 form is too big for Claude's compiled-grammar limit ("The compiled
+            // grammar is too large"). The schema goes in the system prompt instead, and the browser checks every value.
+            output_config: { effort: 'medium' },
+            system: `${SYSTEM_PROMPT}\n\nReturn one JSON object that matches this JSON Schema exactly (every key present), and nothing else:\n${JSON.stringify(EXTRACTION_SCHEMA)}`,
             messages: [{ role: 'user', content: [contentFor(file), { type: 'text', text: USER_PROMPT(fileName) }] }],
           },
           { signal: req.signal },
@@ -135,7 +145,7 @@ export async function handle(req: Request, env: Env): Promise<Response> {
           const text = message.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('')
           let data: unknown
           try {
-            data = JSON.parse(text)
+            data = parseJsonObject(text)
           } catch {
             data = null
           }

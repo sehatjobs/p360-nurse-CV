@@ -7,7 +7,7 @@ createServer(async (req, res) => {
   for await (const _ of req) void _
   res.writeHead(200, { 'content-type': 'text/event-stream' })
   const ev = (type: string, data: object) => res.write(`event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`)
-  const text = JSON.stringify(sitiAminah)
+  const text = 'Here is the JSON:\n```json\n' + JSON.stringify(sitiAminah) + '\n```'
   ev('message_start', { message: { id: 'm', type: 'message', role: 'assistant', model: 'claude-opus-5-5', content: [], stop_reason: null, usage: { input_tokens: 1, output_tokens: 0 } } })
   ev('content_block_start', { index: 0, content_block: { type: 'text', text: '' } })
   for (let i = 0; i < text.length; i += 60) {
