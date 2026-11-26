@@ -13,3 +13,22 @@ t('Klinik Kesihatan Taman Bahagia', null)
 t('Hospital', null)
 t('', null)
 console.log('hospital matching: ok', HOSPITALS.length, 'hospitals')
+
+// Hiding lines and sections on the CV
+import('../src/lib/cv').then(async ({ buildCv }) => {
+  const { emptyForm } = await import('../src/lib/form')
+  const { bodyXml } = await import('../src/lib/docxFill')
+  const f = emptyForm()
+  f.personal.fullName = 'Test Nurse'
+  f.personal.phone = '0123'
+  f.hidden = ['head|Phone', 'personal|Religion', 'section|covid', 'others|Singapore', 'job|Bed Capacity', 'head|Name (as per passport)']
+  const cv = buildCv(f)
+  assert.deepEqual(cv.head.map((l) => l[0]), ['Name (as per passport)', 'E-Mail'])
+  assert.ok(!cv.personal.some((l) => l[0] === 'Religion'))
+  assert.equal(cv.covid.length, 0)
+  assert.equal(cv.others.length, 2)
+  assert.ok(!cv.jobs[0].lines.some((l) => l[0] === 'Bed Capacity'))
+  const xml = bodyXml(cv)
+  assert.ok(!xml.includes('Covid Vaccination') && !xml.includes('0123') && !xml.includes('Religion'))
+  console.log('hide on CV: ok')
+})

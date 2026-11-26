@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType }
 import logo from './assets/p360-logo.jpg'
 import CvPreview from './components/CvPreview'
 import { buildCv, cvFileName } from './lib/cv'
+import { hiddenLabel } from './lib/hide'
 import { findMissing, SCREEN } from './lib/missing'
 import { saveFile } from './lib/save'
 import { postToWebhook, WEBHOOK_URL } from './lib/webhook'
@@ -225,7 +226,19 @@ export default function Editor({ id, session, onBack }: { id: string; session: S
 
         <div className="ed-grid">
           <section className="ed-left" aria-label="CV preview">
-            <CvPreview cv={cv} photo={c.photo} />
+            {form.hidden.length === 0 ? (
+              <p className="hidden-bar hint">Tip: point at a line on the CV and click ✕ to leave it off the CV.</p>
+            ) : (
+              <div className="hidden-bar">
+                <span className="hint">Not shown on the CV:</span>
+                {form.hidden.map((k) => (
+                  <button key={k} type="button" className="hidden-chip" title="Show it on the CV again" onClick={() => update((f) => ({ ...f, hidden: f.hidden.filter((x) => x !== k) }))}>
+                    {hiddenLabel(k)} ↺
+                  </button>
+                ))}
+              </div>
+            )}
+            <CvPreview cv={cv} photo={c.photo} onHide={(k) => update((f) => (f.hidden.includes(k) ? f : { ...f, hidden: [...f.hidden, k] }))} />
           </section>
 
           <section className="ed-right" aria-label="Call guide and editing">

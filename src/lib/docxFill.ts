@@ -107,22 +107,28 @@ const bullet = (text: string) =>
 export function bodyXml(cv: CvModel): string {
   const out: string[] = []
   out.push(linesTable(cv.head), empty())
-  out.push(heading('PERSONAL DETAILS'), linesTable(cv.personal), empty())
-  out.push(heading('PASSPORT DETAILS'), linesTable(cv.passport), empty())
+  if (cv.personal.length) out.push(heading('PERSONAL DETAILS'), linesTable(cv.personal), empty())
+  if (cv.passport.length) out.push(heading('PASSPORT DETAILS'), linesTable(cv.passport), empty())
   out.push(heading('EDUCATIONAL DETAILS '))
-  cv.education.forEach((e) => out.push(linesTable(e), empty()))
-  out.push(empty(), heading('REGISTRATION DETAILS '), linesTable(cv.registration), empty(), empty())
+  cv.education.forEach((e) => e.length && out.push(linesTable(e), empty()))
+  out.push(empty())
+  if (cv.registration.length) out.push(heading('REGISTRATION DETAILS '), linesTable(cv.registration), empty(), empty())
   out.push(heading('EXPERIENCE SUMMARY '))
   cv.jobs.forEach((j) => {
     out.push(linesTable([...j.lines, ['Duties and Responsibilities', '']]))
     for (const d of j.duties.length ? j.duties : ['']) out.push(bullet(d))
     out.push(empty(), empty())
   })
-  out.push(heading('OTHERS'), numberedTable(cv.others), empty(), empty())
-  out.push(heading('Covid Vaccination Records'))
-  cv.covid.forEach((d) => out.push(linesTable(d), empty()))
-  out.push(empty(), heading('REFERENCES '))
-  out.push(numberedTable(cv.references.map((r) => ({ first: r[0], sub: r.slice(1) }))))
+  if (cv.others.length) out.push(heading('OTHERS'), numberedTable(cv.others), empty(), empty())
+  if (cv.covid.length) {
+    out.push(heading('Covid Vaccination Records'))
+    cv.covid.forEach((d) => out.push(linesTable(d), empty()))
+    out.push(empty())
+  }
+  if (cv.references.length) {
+    out.push(heading('REFERENCES '))
+    out.push(numberedTable(cv.references.map((r) => ({ first: r[0], sub: r.slice(1) }))))
+  }
   return out.join('')
 }
 

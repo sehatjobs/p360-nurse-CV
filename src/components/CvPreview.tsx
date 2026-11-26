@@ -4,14 +4,38 @@ import camera from '../assets/camera.png'
 import footerLogo from '../assets/p360-footer-logo.png'
 import logo from '../assets/p360-logo.jpg'
 import sme from '../assets/sme500.png'
+import { createContext, useContext } from 'react'
 import { splitOrdinal, type CvModel, type CvOther, type Line } from '../lib/cv'
+import { lineKey, otherKey, sectionKey, type HideSection } from '../lib/hide'
+
+/** Hides a CV line or section (key from lib/hide.ts). Absent = no hide buttons. */
+const HideCtx = createContext<((key: string) => void) | undefined>(undefined)
+
+function HideBtn({ k, what }: { k: string; what: string }) {
+  const hide = useContext(HideCtx)
+  if (!hide) return null
+  return (
+    <button type="button" className="cvp-hide" title={`Don't show ${what} on the CV`} aria-label={`Hide ${what} on the CV`} onClick={() => hide(k)}>
+      ✕
+    </button>
+  )
+}
+
+function Heading({ text, section, className }: { text: string; section?: HideSection; className?: string }) {
+  return (
+    <h3 className={className}>
+      {text}
+      {section && <HideBtn k={sectionKey(section)} what={`the whole ${text} section`} />}
+    </h3>
+  )
+}
 
 function Label({ text }: { text: string }) {
   const o = splitOrdinal(text)
   return o ? <>{o[0]}<sup>{o[1]}</sup>{o[2]}</> : <>{text}</>
 }
 
-function Lines({ lines }: { lines: Line[] }) {
+function Lines({ lines, section }: { lines: Line[]; section?: HideSection }) {
   return (
     <table className="cvp-lines">
       <tbody>
@@ -19,7 +43,10 @@ function Lines({ lines }: { lines: Line[] }) {
           <tr key={i}>
             <th><Label text={l} /></th>
             <td className="cvp-colon">:</td>
-            <td>{v}</td>
+            <td>
+              {v}
+              {section && l !== 'Name (as per passport)' && <HideBtn k={lineKey(section, l)} what={`“${l}”${section === 'job' ? ' (all jobs)' : ''}`} />}
+            </td>
           </tr>
         ))}
       </tbody>
@@ -27,30 +54,38 @@ function Lines({ lines }: { lines: Line[] }) {
   )
 }
 
-function Numbered({ items }: { items: CvOther[] }) {
+function Numbered({ items, section }: { items: CvOther[]; section?: HideSection }) {
   return (
     <table className="cvp-lines cvp-numbered">
       <tbody>
         {items.map((it, i) => (
-          <NumberedItem key={i} n={i + 1} it={it} last={i === items.length - 1} />
+          <NumberedItem key={i} n={i + 1} it={it} last={i === items.length - 1} section={section} />
         ))}
       </tbody>
     </table>
   )
 }
 
-function NumberedItem({ n, it, last }: { n: number; it: CvOther; last: boolean }) {
+function NumberedItem({ n, it, last, section }: { n: number; it: CvOther; last: boolean; section?: HideSection }) {
+  const label = 'text' in it.first ? 'the Singapore questions' : `“${it.first[0]}”`
   return (
     <>
       <tr>
         <td className="cvp-num">{n}.</td>
         {'text' in it.first ? (
-          <td colSpan={3}>{it.first.text}</td>
+          <td colSpan={3}>
+            {it.first.text}
+            {section === 'others' && <HideBtn k={otherKey(it)} what={label} />}
+          </td>
         ) : (
           <>
             <th><Label text={it.first[0]} /></th>
             <td className="cvp-colon">:</td>
-            <td>{it.first[1]}</td>
+            <td>
+              {it.first[1]}
+              {section === 'others' && <HideBtn k={otherKey(it)} what={label} />}
+              {section === 'references' && <HideBtn k={lineKey(section, it.first[0])} what={`“${it.first[0]}”`} />}
+            </td>
           </>
         )}
       </tr>
@@ -59,7 +94,10 @@ function NumberedItem({ n, it, last }: { n: number; it: CvOther; last: boolean }
           <td />
           <th><Label text={l} /></th>
           <td className="cvp-colon">:</td>
-          <td>{v}</td>
+          <td>
+            {v}
+            {section && <HideBtn k={lineKey(section, l)} what={`“${l}”`} />}
+          </td>
         </tr>
       ))}
       {!last && <tr className="cvp-gap"><td colSpan={4} /></tr>}
@@ -67,8 +105,9 @@ function NumberedItem({ n, it, last }: { n: number; it: CvOther; last: boolean }
   )
 }
 
-export default function CvPreview({ cv, photo }: { cv: CvModel; photo?: string }) {
+export default function CvPreview({ cv, photo, onHide }: { cv: CvModel; photo?: string; onHide?: (key: string) => void }) {
   return (
+    <HideCtx.Provider value={onHide}>
     <article className="cvp" aria-label="CV preview">
       <header className="cvp-header">
         <img src={logo} alt="People360 Healthcare Recruitment" className="cvp-logo" />
@@ -76,30 +115,27 @@ export default function CvPreview({ cv, photo }: { cv: CvModel; photo?: string }
       </header>
       <h2 className="cvp-title">CURRICULUM VITAE</h2>
       <div className="cvp-top">
-        <Lines lines={cv.head} />
+        <Lines lines={cv.head} section="head" />
         <img src={photo || camera} alt={photo ? 'Candidate photo' : 'Photo box'} className={photo ? 'cvp-photo' : 'cvp-camera'} />
       </div>
-      <h3>PERSONAL DETAILS</h3>
-      <Lines lines={cv.personal} />
-      <h3>PASSPORT DETAILS</h3>
-      <Lines lines={cv.passport} />
-      <h3>EDUCATIONAL DETAILS</h3>
-      {cv.education.map((e, i) => <div className="cvp-block" key={i}><Lines lines={e} /></div>)}
-      <h3>REGISTRATION DETAILS</h3>
-      <Lines lines={cv.registration} />
-      <h3>EXPERIENCE SUMMARY</h3>
+      {cv.personal.length > 0 && <><Heading text="PERSONAL DETAILS" /><Lines lines={cv.personal} section="personal" /></>}
+      {cv.passport.length > 0 && <><Heading text="PASSPORT DETAILS" section="passport" /><Lines lines={cv.passport} section="passport" /></>}
+      <Heading text="EDUCATIONAL DETAILS" />
+      {cv.education.map((e, i) => <div className="cvp-block" key={i}><Lines lines={e} section="education" /></div>)}
+      {cv.registration.length > 0 && <><Heading text="REGISTRATION DETAILS" /><Lines lines={cv.registration} section="registration" /></>}
+      <Heading text="EXPERIENCE SUMMARY" />
       {cv.jobs.map((j, i) => (
         <div className="cvp-block cvp-job" key={i}>
-          <Lines lines={[...j.lines, ['Duties and Responsibilities', '']]} />
+          <Lines lines={j.lines} section="job" />
+          <Lines lines={[['Duties and Responsibilities', '']]} />
           <ul>{(j.duties.length ? j.duties : ['']).map((d, k) => <li key={k}>{d}</li>)}</ul>
         </div>
       ))}
-      <h3>OTHERS</h3>
-      <Numbered items={cv.others} />
-      <h3 className="cvp-plain">Covid Vaccination Records</h3>
-      {cv.covid.map((d, i) => <div className="cvp-block" key={i}><Lines lines={d} /></div>)}
-      <h3>REFERENCES</h3>
-      <Numbered items={cv.references.map((r) => ({ first: r[0], sub: r.slice(1) }))} />
+      {cv.others.length > 0 && <><Heading text="OTHERS" section="others" /><Numbered items={cv.others} section="others" /></>}
+      {cv.covid.length > 0 && <><Heading text="Covid Vaccination Records" section="covid" className="cvp-plain" />
+      {cv.covid.map((d, i) => <div className="cvp-block" key={i}><Lines lines={d} section="covid" /></div>)}</>}
+      {cv.references.length > 0 && <><Heading text="REFERENCES" section="references" />
+      <Numbered items={cv.references.map((r) => ({ first: r[0], sub: r.slice(1) }))} section="references" /></>}
       <h3 className="cvp-decl">DECLARATION:</h3>
       <ul className="cvp-declaration">
         <li>I hereby declare that the information provided above is true, complete, and accurate to the best of my knowledge.</li>
@@ -127,5 +163,6 @@ export default function CvPreview({ cv, photo }: { cv: CvModel; photo?: string }
         <small>Rev. Jan 2026</small>
       </footer>
     </article>
+    </HideCtx.Provider>
   )
 }

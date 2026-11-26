@@ -669,3 +669,9 @@ textarea.input { resize: vertical; field-sizing: content; min-height: 50px; line
 /* "From our hospital list" suggestion under a Call Guide answer */
 .q-suggest { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--orange-soft); border: 1px dashed var(--line); font-size: 14px; }
 .q-suggest .hint { margin: 0; font-size: 13px; }
+
+/* "Don't show on CV" buttons in the preview: only on hover, never printed */
+.cvp-hide { margin-left: 6px; padding: 0 5px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: #b42318; font-size: 11px; line-height: 16px; cursor: pointer; opacity: 0; transition: opacity .12s; vertical-align: middle; }
+.cvp tr:hover .cvp-hide, .cvp h3:hover .cvp-hide, .cvp-hide:focus-visible { opacity: 1; }
+.hidden-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 13px; }
+.hidden-chip { border: 1px dashed var(--line); background: var(--orange-soft); border-radius: 999px; padding: 2px 10px; font-size: 13px; cursor: pointer; }

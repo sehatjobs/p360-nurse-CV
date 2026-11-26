@@ -104,13 +104,12 @@ export function pdfDefinition(source: CvModel, img: PdfImages, photo?: { dataUrl
     blank(),
     linesTable(cv.head),
     blank(),
-    withHeading('PERSONAL DETAILS', linesTable(cv.personal)),
-    blank(),
-    withHeading('PASSPORT DETAILS', linesTable(cv.passport)),
-    blank(),
   ]
-  cv.education.forEach((e, i) => content.push(i ? linesTable(e) : withHeading('EDUCATIONAL DETAILS', linesTable(e)), blank()))
-  content.push(blank(), withHeading('REGISTRATION DETAILS', linesTable(cv.registration)), blank(), blank())
+  if (cv.personal.length) content.push(withHeading('PERSONAL DETAILS', linesTable(cv.personal)), blank())
+  if (cv.passport.length) content.push(withHeading('PASSPORT DETAILS', linesTable(cv.passport)), blank())
+  cv.education.forEach((e, i) => e.length && content.push(i ? linesTable(e) : withHeading('EDUCATIONAL DETAILS', linesTable(e)), blank()))
+  content.push(blank())
+  if (cv.registration.length) content.push(withHeading('REGISTRATION DETAILS', linesTable(cv.registration)), blank(), blank())
   cv.jobs.forEach((j, i) => {
     const block: Content = {
       stack: [
@@ -121,11 +120,16 @@ export function pdfDefinition(source: CvModel, img: PdfImages, photo?: { dataUrl
     } as Content
     content.push(i ? block : withHeading('EXPERIENCE SUMMARY', block), blank(), blank())
   })
-  const others = numberedTable(cv.others)
-  content.push(withHeading('OTHERS', others[0]), ...others.slice(1), blank(), blank())
+  if (cv.others.length) {
+    const others = numberedTable(cv.others)
+    content.push(withHeading('OTHERS', others[0]), ...others.slice(1), blank(), blank())
+  }
   cv.covid.forEach((d, i) => content.push(i ? linesTable(d) : withHeading('Covid Vaccination Records', linesTable(d)), blank()))
-  const refs = numberedTable(cv.references.map((r) => ({ first: r[0], sub: r.slice(1) })))
-  content.push(blank(), withHeading('REFERENCES', refs[0]), ...refs.slice(1))
+  if (cv.covid.length) content.push(blank())
+  if (cv.references.length) {
+    const refs = numberedTable(cv.references.map((r) => ({ first: r[0], sub: r.slice(1) })))
+    content.push(withHeading('REFERENCES', refs[0]), ...refs.slice(1))
+  }
   content.push(declaration(cv))
 
   return {

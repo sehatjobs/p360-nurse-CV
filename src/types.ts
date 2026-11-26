@@ -123,4 +123,6 @@ export interface FormData {
   gapNotes: Record<string, string>
   /** The recruiter's own notes from the call. Not printed on the CV. */
   recruiterNotes: string
+  /** CV lines and sections the recruiter chose not to show on the CV, e.g. "head|Phone", "section|covid" (see lib/hide.ts). */
+  hidden: string[]
 }

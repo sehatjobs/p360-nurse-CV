@@ -2,6 +2,7 @@
 // and the PDF all read this, so they always say the same thing, in the template's order and wording.
 import type { FormData, Job } from '../types'
 import { bmi, courseMonths, currentMonth, exactDuration, formatDMY, formatPeriod, monthsBetween, totalMonths } from './dates'
+import { applyHidden } from './hide'
 
 /** One "Label : value" line. Labels are the template's own words. */
 export type Line = [label: string, value: string]
@@ -95,7 +96,12 @@ export function cvFileName(name: string, ext: 'docx' | 'pdf' = 'docx'): string {
   return `CV_${base}.${ext}`
 }
 
+/** The CV, without the lines and sections the recruiter chose to hide. */
 export function buildCv(form: FormData, now = new Date()): CvModel {
+  return applyHidden(fullCv(form, now), form.hidden ?? [])
+}
+
+function fullCv(form: FormData, now: Date): CvModel {
   const p = form.personal
   const name = tidyName(p.fullName)
   const r = form.registration

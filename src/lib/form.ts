@@ -33,6 +33,7 @@ export function emptyForm(): FormData {
     references: [],
     gapNotes: {},
     recruiterNotes: '',
+    hidden: [],
   }
 }
 
@@ -71,5 +72,6 @@ export function normalizeForm(v: unknown): FormData {
     references: objs(x.references).map((r) => ({ id: str(r.id) || uid(), name: str(r.name), designation: str(r.designation), employer: str(r.employer) })),
     gapNotes: Object.fromEntries(Object.entries(x.gapNotes && typeof x.gapNotes === 'object' ? (x.gapNotes as Record<string, unknown>) : {}).map(([k, val]) => [k, str(val)])),
     recruiterNotes: str(x.recruiterNotes),
+    hidden: Array.isArray(x.hidden) ? x.hidden.filter((h): h is string => typeof h === 'string') : [],
   }
 }
