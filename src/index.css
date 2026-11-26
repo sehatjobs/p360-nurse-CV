@@ -665,3 +665,7 @@ textarea.input { resize: vertical; field-sizing: content; min-height: 50px; line
 .docs-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .docs-list { margin: 10px 0 0; padding-left: 18px; font-size: 14px; }
 .docs-name { font-weight: 600; word-break: break-all; }
+
+/* "From our hospital list" suggestion under a Call Guide answer */
+.q-suggest { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--orange-soft); border: 1px dashed var(--line); font-size: 14px; }
+.q-suggest .hint { margin: 0; font-size: 13px; }

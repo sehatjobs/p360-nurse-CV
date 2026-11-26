@@ -6,8 +6,16 @@ import { RECRUITERS } from './data/options'
 import { normalizeForm } from './lib/form'
 import type { Flag } from './extraction/toForm'
 import type { Previous } from './lib/lookup'
-import type { ExtraDoc } from './review/AddDocuments'
 import type { FormData } from './types'
+
+/** An extra document (screenshot, certificate…) read into a candidate's CV. */
+export interface ExtraDoc {
+  name: string
+  at: string
+  added: number
+  flagged: number
+  error?: string
+}
 
 export interface Session {
   passcode: string

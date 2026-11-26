@@ -8,7 +8,7 @@
     "build": "tsc -b && tsc -p tsconfig.netlify.json && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "tsx scripts/test-toform.ts && tsx scripts/test-handler.ts && tsx scripts/test-docx.ts && tsx scripts/test-pdf.ts",
+    "test": "tsx scripts/test-hospitals.ts && tsx scripts/test-toform.ts && tsx scripts/test-handler.ts && tsx scripts/test-docx.ts && tsx scripts/test-pdf.ts",
     "samples": "python3 scripts/make_samples.py"
   },
   "dependencies": {

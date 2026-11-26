@@ -7,15 +7,7 @@ import { findPhoto } from '../extraction/photo'
 import { ACCEPT, prepareFile, UploadError } from '../extraction/prepare'
 import { toForm } from '../extraction/toForm'
 import { mergeDocument } from '../lib/merge'
-import type { Candidate } from '../store'
-
-export interface ExtraDoc {
-  name: string
-  at: string
-  added: number
-  flagged: number
-  error?: string
-}
+import type { Candidate, ExtraDoc } from '../store'
 
 export default function AddDocuments({ c, passcode, updateC }: { c: Candidate; passcode: string; updateC: (fn: (x: Candidate) => Candidate) => void }) {
   const input = useRef<HTMLInputElement>(null)

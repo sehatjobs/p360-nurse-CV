@@ -1,0 +1,1395 @@
+[
+{
+"name": "King Fahd Specialist Hospital",
+"beds": "990",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Pantai Hospital Kuala Lumpur",
+"beds": "500",
+"type": "Private",
+"verified": "official",
+"source": "pantai-pro.portal.cloud.sitefinity.com/kuala-lumpur (licensed for more than 500 beds)"
+},
+{
+"name": "Gleneagles Kota Kinabalu",
+"beds": "200",
+"type": "Private",
+"verified": "official",
+"source": "gleneagles.com.my/kota-kinabalu/aboutus"
+},
+{
+"name": "KAMC Riyadh",
+"beds": "1973",
+"type": "Government",
+"verified": "other",
+"source": "saudipedia.com (2021)"
+},
+{
+"name": "AFH Khamis Musyhayt",
+"beds": "571",
+"type": "Government",
+"verified": "official",
+"source": "afhsr.med.sa/en/AfhsrBreifHistory"
+},
+{
+"name": "Ng Teng Fong General Hospital",
+"beds": "700",
+"type": "Government",
+"verified": "official",
+"source": "ntfgh.com.sg"
+},
+{
+"name": "King Faisal Specialist Hospital & Research Center, Riyadh",
+"beds": "1500",
+"type": "Government",
+"verified": "official",
+"source": "kfshrc.edu.sa"
+},
+{
+"name": "Gleneagles Kuala Lumpur",
+"beds": "376",
+"type": "Private",
+"verified": "official",
+"source": "gleneagles.com.my/kuala-lumpur/aboutus"
+},
+{
+"name": "Prince Court Medical Centre",
+"beds": "277",
+"type": "Private",
+"verified": "official",
+"source": "princecourt.com/about"
+},
+{
+"name": "Hospital Kuala Lumpur",
+"beds": "2300",
+"type": "Government",
+"verified": "official",
+"source": "hkl.moh.gov.my/en/about-us/introduction"
+},
+{
+"name": "Subang Jaya Medical Centre",
+"beds": "442",
+"type": "Private",
+"verified": "official",
+"source": "subangjayamedicalcentre.com (442 licensed beds)"
+},
+{
+"name": "Sunway Medical Centre",
+"beds": "961",
+"type": "Private",
+"verified": "official",
+"source": "sunwaymedical.com/expansion-plans"
+},
+{
+"name": "Hospital Ampang",
+"beds": "562",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Columbia Asia Hospital Petaling Jaya",
+"beds": "85",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Assunta Hospital",
+"beds": "219",
+"type": "Private",
+"verified": "official",
+"source": "assunta.com.my/about (Wikipedia/tourism listings say 245)"
+},
+{
+"name": "Ara Damansara Medical Centre",
+"beds": "220",
+"type": "Private",
+"verified": "news",
+"source": "The Star 2014; Sime Darby announcement"
+},
+{
+"name": "Penang Adventist Hospital",
+"beds": "251",
+"type": "Private",
+"verified": "official",
+"source": "pah.com.my/about-us/our-journey"
+},
+{
+"name": "KPJ Penang Specialist Hospital",
+"beds": "270",
+"type": "Private",
+"verified": "news",
+"source": "thevibes.com (Aug 2026)"
+},
+{
+"name": "Columbia Asia Hospital Klang",
+"beds": "78",
+"type": "Private",
+"verified": "other",
+"source": "Wikipedia (expansion to 180 announced)"
+},
+{
+"name": "Columbia Asia Hospital Setapak",
+"beds": "84",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Columbia Asia Hospital Cheras",
+"beds": "180",
+"type": "Private",
+"verified": "official",
+"source": "columbiaasia.com news 22 Apr 2026 (new wing)"
+},
+{
+"name": "Lam Wah Ee Hospital",
+"beds": "400",
+"type": "Private",
+"verified": "official",
+"source": "hlwe.com.my (over 400 beds)"
+},
+{
+"name": "Loh Guan Lye Specialist Centre",
+"beds": "276",
+"type": "Private",
+"verified": "official",
+"source": "lohguanlye.com/about-loh-guan-lye.php"
+},
+{
+"name": "KPJ Damansara Specialist Hospital",
+"beds": "300",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "National Heart Institute",
+"beds": "433",
+"type": "Government",
+"verified": "news",
+"source": "The Sun; Malay Mail 2023 (Business Today 2025 says 430)"
+},
+{
+"name": "Hospital Pusrawi",
+"beds": "90",
+"type": "Private",
+"verified": "other",
+"source": "mycen.com.my directory"
+},
+{
+"name": "Tung Shin Hospital",
+"beds": "221",
+"type": "Private",
+"verified": "other",
+"source": "Wikipedia (157 western + 64 Chinese medicine)"
+},
+{
+"name": "KPJ Tawakkal Specialist Hospital",
+"beds": "200",
+"type": "Private",
+"verified": "other",
+"source": "medigence.com directory"
+},
+{
+"name": "ParkCity Medical Centre",
+"beds": "300",
+"type": "Private",
+"verified": "news",
+"source": "The Star 2023; Arup project page"
+},
+{
+"name": "Cardiac Vascular Sentral Kuala Lumpur (CVSKL)",
+"beds": "60",
+"type": "Private",
+"verified": "other",
+"source": "directories (60-bed heart hospital)"
+},
+{
+"name": "Beacon Hospital",
+"beds": "100",
+"type": "Private",
+"verified": "other",
+"source": "myhospitalnow.com directory"
+},
+{
+"name": "Thomson Hospital Kota Damansara",
+"beds": "554",
+"type": "Private",
+"verified": "official",
+"source": "thomsonhospitals.com press release 2026; Bernama Aug 2026"
+},
+{
+"name": "AVISENA Specialist Hospital",
+"beds": "124",
+"type": "Private",
+"verified": "other",
+"source": "directory listing (earlier report 118; new 275-bed block due 2027)"
+},
+{
+"name": "KPJ Ampang Puteri Specialist Hospital",
+"beds": "200",
+"type": "Private",
+"verified": "other",
+"source": "vaidam / lyfboat directories (others say 230-260)"
+},
+{
+"name": "Penang General Hospital",
+"beds": "1090",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia"
+},
+{
+"name": "Sunway Medical Centre Penang",
+"beds": "312",
+"type": "Private",
+"verified": "news",
+"source": "The Star Mar 2025"
+},
+{
+"name": "Island Hospital Penang",
+"beds": "600",
+"type": "Private",
+"verified": "official",
+"source": "ihhhealthcare.com (acquisition 2024)"
+},
+{
+"name": "Gleneagles Hospital Penang",
+"beds": "300",
+"type": "Private",
+"verified": "official",
+"source": "gleneagles.com.my/penang (300+ licensed beds)"
+},
+{
+"name": "Pantai Hospital Penang",
+"beds": "209",
+"type": "Private",
+"verified": "official",
+"source": "pantai.com.my/penang/about-us (209 licensed beds)"
+},
+{
+"name": "Hospital Tengku Ampuan Rahimah (HTAR)",
+"beds": "1094",
+"type": "Government",
+"verified": "other",
+"source": "clinicalresearch.my; Wikipedia"
+},
+{
+"name": "Sungai Buloh Hospital",
+"beds": "1037",
+"type": "Government",
+"verified": "other",
+"source": "clinicalresearch.my (Wikipedia says 620)"
+},
+{
+"name": "Columbia Asia Hospital Bukit Rimau (CAH Bukit Rimau)",
+"beds": "82",
+"type": "Private",
+"verified": "news",
+"source": "news-medical.net opening report 2010 (tourism listing says 74)"
+},
+{
+"name": "Columbia Asia Hospital Puchong (CAH Puchong)",
+"beds": "78",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "KPJ Selangor Specialist Hospital",
+"beds": "184",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Pantai Hospital Sungai Petani",
+"beds": "135",
+"type": "Private",
+"verified": "official",
+"source": "pantai.com.my/sungai-petani (135 licensed beds)"
+},
+{
+"name": "Tanjung Medical Centre",
+"beds": "120",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Hospital Selayang",
+"beds": "960",
+"type": "Government",
+"verified": "official",
+"source": "jknselangor.moh.gov.my/hselayang (960 inpatient beds; JKN 2022 stats: 1,047 operating beds)"
+},
+{
+"name": "Hospital Teluk Intan",
+"beds": "548",
+"type": "Government",
+"verified": "news",
+"source": "Bernama"
+},
+{
+"name": "Hospital Shah Alam",
+"beds": "485",
+"type": "Government",
+"verified": "other",
+"source": "JKN Selangor statistics: 485 operating beds (2022); design capacity 300"
+},
+{
+"name": "Hospital Batu Gajah Perak",
+"beds": "160",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia"
+},
+{
+"name": "King Salman Armed Forces Hospital",
+"beds": "338",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Timberland Medical Centre",
+"beds": "82",
+"type": "Private",
+"verified": "official",
+"source": "ihhhealthcare.com (82-bed hospital)"
+},
+{
+"name": "ReGen Rehab International Hospital",
+"beds": "96",
+"type": "Private",
+"verified": "news",
+"source": "The Star 2018 (96-bed rehab hospital)"
+},
+{
+"name": "Security Forces Hospital Program",
+"beds": "508",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Khoo Teck Puat Hospital",
+"beds": "795",
+"type": "Government",
+"verified": "official",
+"source": "nhghealth.com.sg/ktph corporate profile"
+},
+{
+"name": "Raffles Medical Group",
+"beds": "380",
+"type": "Private",
+"verified": "other",
+"source": "NLB Infopedia; Wikipedia (Raffles Hospital – the database row is the group)"
+},
+{
+"name": "Ramsay Sime Darby Healthcare",
+"beds": "",
+"type": "Private",
+"verified": "group",
+"source": "Hospital group, not one hospital – no single bed number"
+},
+{
+"name": "Mahkota Medical Centre",
+"beds": "305",
+"type": "Private",
+"verified": "official",
+"source": "MOH Malaysia private hospital list 2022 (now Mahkota Specialist Hospital; 430 beds planned by 2029)"
+},
+{
+"name": "Oriental Melaka Straits Medical Centre",
+"beds": "211",
+"type": "Private",
+"verified": "news",
+"source": "Malay Mail Feb 2025 (211 licensed beds; hospital markets 300)"
+},
+{
+"name": "Hospital Pantai Ayer Keroh",
+"beds": "241",
+"type": "Private",
+"verified": "official",
+"source": "ihhhealthcare.com Feb 2026 (241 licensed beds; now Pantai Hospital Melaka)"
+},
+{
+"name": "Regional General Hospital of Tanah Abang (RSUD)",
+"beds": "50",
+"type": "Government",
+"verified": "news",
+"source": "Kompas May 2025 (Jakarta health office)"
+},
+{
+"name": "Damai Service Hospital",
+"beds": "60",
+"type": "Private",
+"verified": "other",
+"source": "penang-traveltips.com directory (60 inpatient + 20 daycare)"
+},
+{
+"name": "KMI Taman Desa Medical Centre",
+"beds": "39",
+"type": "Private",
+"verified": "other",
+"source": "myhospitalnow.com directory"
+},
+{
+"name": "Putra Medical Centre",
+"beds": "162",
+"type": "Private",
+"verified": "official",
+"source": "pmck.com.my/about-us (162 beds; MOH list agrees)"
+},
+{
+"name": "Perak Community Specialist Hospital",
+"beds": "69",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Royal Bahrain Hospital",
+"beds": "32",
+"type": "Private",
+"verified": "official",
+"source": "Bahrain Ministry of Health statistics 2018 (32 beds)"
+},
+{
+"name": "Putra Specialist Hospital Melaka",
+"beds": "241",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Changi General Hospital (CGH)",
+"beds": "1000",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia; CGH staff (about 1,000 beds)"
+},
+{
+"name": "Sultanah Fatimah Specialist Hospital",
+"beds": "550",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia"
+},
+{
+"name": "KPJ Puteri Specialist Hospital",
+"beds": "151",
+"type": "Private",
+"verified": "other",
+"source": "health365.asia directory (MOH 2022 list: 147)"
+},
+{
+"name": "KPJ Ipoh Specialist Hospital",
+"beds": "276",
+"type": "Private",
+"verified": "news",
+"source": "NST 2023 (KPJ managing director: 276 beds)"
+},
+{
+"name": "Regency Specialist Hospital",
+"beds": "218",
+"type": "Private",
+"verified": "news",
+"source": "The Star 2009; UTM page (MOH 2022 list: 186 licensed beds)"
+},
+{
+"name": "Sri Kota Specialist Medical Centre",
+"beds": "232",
+"type": "Private",
+"verified": "other",
+"source": "JobStreet / DoctorJobs company profiles"
+},
+{
+"name": "Bagan Specialist Centre",
+"beds": "330",
+"type": "Private",
+"verified": "official",
+"source": "bagan.com.my (330-bed hospital)"
+},
+{
+"name": "Mount Alverina Hospital",
+"beds": "380",
+"type": "Private",
+"verified": "official",
+"source": "mtalvernia.sg annual report 2024 (close to 380 beds; MOH speech: over 350)"
+},
+{
+"name": "Mount Elizabeth Hospital",
+"beds": "278",
+"type": "Private",
+"verified": "official",
+"source": "mountelizabeth.com.sg/nav-orchard (Wikipedia says 345)"
+},
+{
+"name": "Singapore General Hospital",
+"beds": "1800",
+"type": "Government",
+"verified": "official",
+"source": "sg101.gov.sg (nearly 1,800 beds)"
+},
+{
+"name": "National University Hospital Singapore (NUHS)",
+"beds": "1200",
+"type": "Government",
+"verified": "official",
+"source": "MOH Singapore speech (1,200 beds)"
+},
+{
+"name": "Gleneagles Hospital Singapore",
+"beds": "221",
+"type": "Private",
+"verified": "official",
+"source": "gleneagles.com.sg (221-bed hospital)"
+},
+{
+"name": "Parkway East Hospital",
+"beds": "143",
+"type": "Private",
+"verified": "other",
+"source": "Wikipedia; Bupa listing"
+},
+{
+"name": "Gleneagles Hospital Medini Johor",
+"beds": "300",
+"type": "Private",
+"verified": "news",
+"source": "2026 report (300 beds; expansion to 600 planned)"
+},
+{
+"name": "Farrer Park Hospital",
+"beds": "154",
+"type": "Private",
+"verified": "official",
+"source": "farrerpark.com (MOH-licensed for 154 beds)"
+},
+{
+"name": "KK Women's and Children's Hospital",
+"beds": "830",
+"type": "Government",
+"verified": "official",
+"source": "kkh.com.sg/about-kkh"
+},
+{
+"name": "Gleneagles Intan Medical Centre",
+"beds": "376",
+"type": "Private",
+"verified": "official",
+"source": "gleneagles.com.my/kuala-lumpur – old name of Gleneagles Hospital Kuala Lumpur"
+},
+{
+"name": "National Heart Centre Singapore",
+"beds": "185",
+"type": "Government",
+"verified": "official",
+"source": "nhcs.com.sg (185-bed centre)"
+},
+{
+"name": "National Cancer Centre",
+"beds": "252",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "MSU Medical Centre",
+"beds": "250",
+"type": "Private",
+"verified": "news",
+"source": "The Sun (launch: 250-bed, 14 levels)"
+},
+{
+"name": "Jurong Community Hospital",
+"beds": "400",
+"type": "Government",
+"verified": "official",
+"source": "PM Lee opening speech 2015 (400 community hospital beds)"
+},
+{
+"name": "Yishun Community Hospital",
+"beds": "428",
+"type": "Government",
+"verified": "official",
+"source": "yishuncommunityhospital.com.sg fact sheet (428 beds)"
+},
+{
+"name": "Outram Community Hospital",
+"beds": "545",
+"type": "Government",
+"verified": "news",
+"source": "Straits Times via HealthXchange (545 beds at full capacity)"
+},
+{
+"name": "Thomson Medical Centre",
+"beds": "187",
+"type": "Private",
+"verified": "official",
+"source": "thomsonmedical.com (187-bed maternity hospital)"
+},
+{
+"name": "Tan Tock Seng Hospital",
+"beds": "1700",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia (about 1,700 beds)"
+},
+{
+"name": "Pantai Hospital Laguna Merbok",
+"beds": "95",
+"type": "Private",
+"verified": "official",
+"source": "pantai.com.my/laguna-merbok/about-us (95 licensed beds)"
+},
+{
+"name": "Kempas Medical Centre",
+"beds": "130",
+"type": "Private",
+"verified": "other",
+"source": "myhospitalnow.com directory (MOH list shows 47)"
+},
+{
+"name": "Hospital Sultanah Nora Ismail",
+"beds": "610",
+"type": "Government",
+"verified": "news",
+"source": "Malay Mail Apr 2026 (610 beds)"
+},
+{
+"name": "Cheras Rehabilitation Hospital",
+"beds": "166",
+"type": "Government",
+"verified": "official",
+"source": "jknkl.moh.gov.my/hrc (6 wards, 166 beds)"
+},
+{
+"name": "Hospital Temenggong Seri Maharaja Tun Ibrahim",
+"beds": "93",
+"type": "Government",
+"verified": "news",
+"source": "The Star May 2023 (hospital director: 93 beds)"
+},
+{
+"name": "Hospital Canselor Tuanku Muhriz (HCTM)",
+"beds": "1000",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Columbia Asia Hospital Iskandar Puteri",
+"beds": "168",
+"type": "Private",
+"verified": "news",
+"source": "The Star 2020 (135 to 168 beds; MOH list agrees)"
+},
+{
+"name": "KPJ Pasir Gudang Specialist Hospital",
+"beds": "96",
+"type": "Private",
+"verified": "news",
+"source": "The Sun 2019 (96 beds)"
+},
+{
+"name": "KPJ Bandar Maharani Specialist Hospital",
+"beds": "91",
+"type": "Private",
+"verified": "official",
+"source": "MOH Malaysia private hospital list 2022"
+},
+{
+"name": "Kedah Medical Centre",
+"beds": "160",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "KPJ Perdana Specialist Hospital",
+"beds": "151",
+"type": "Private",
+"verified": "news",
+"source": "Business Today Jun 2026 (151-bed hospital)"
+},
+{
+"name": "Aurelius Hospital Nilai",
+"beds": "100",
+"type": "Private",
+"verified": "official",
+"source": "aureliushealth.com (100 beds; now Aurelius Hospital Negeri Sembilan; MOH list: 84)"
+},
+{
+"name": "Hospital Jerantut",
+"beds": "77",
+"type": "Government",
+"verified": "official",
+"source": "Parliament reply 2014 (77 beds)"
+},
+{
+"name": "Hospital Kuala Lipis",
+"beds": "150",
+"type": "Government",
+"verified": "other",
+"source": "Prudential hospital listing (150 beds)"
+},
+{
+"name": "Hospital Raub",
+"beds": "56",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Hospital Bentong",
+"beds": "152",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia; Malaysian Insight (152 beds)"
+},
+{
+"name": "Hospital Sultan Haji Ahmad Shah",
+"beds": "650",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia (650 beds)"
+},
+{
+"name": "Hospital Kepala Batas",
+"beds": "108",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Hospital Slim River",
+"beds": "140",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Hospital Sungai Siput",
+"beds": "93",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Hospital Fatimah/Fatimah Specialist Hospital",
+"beds": "236",
+"type": "Private",
+"verified": "news",
+"source": "Malay Mail Dec 2024 (hospital statement: 236 beds)"
+},
+{
+"name": "Pantai Hospital Manjung",
+"beds": "67",
+"type": "Private",
+"verified": "official",
+"source": "pantai.com.my/manjung (67 licensed beds)"
+},
+{
+"name": "Yanhee Hospital",
+"beds": "400",
+"type": "Private",
+"verified": "other",
+"source": "Wikipedia; directories (400 inpatient beds)"
+},
+{
+"name": "Columbia Asia Hospital , Johor",
+"beds": "145",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "UITM Hospital, Shah Alam",
+"beds": "400",
+"type": "Government",
+"verified": "news",
+"source": "Kosmo Jul 2022 (Hospital Al-Sultan Abdullah UiTM, Puncak Alam: 400 beds)"
+},
+{
+"name": "University Malaya Medical Centre",
+"beds": "1617",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia (1,617 beds, 44 wards)"
+},
+{
+"name": "Sultan Ahmad Shah Medical Centre (SASMC)",
+"beds": "300",
+"type": "Government",
+"verified": "official",
+"source": "sasmec.iium.edu.my/v2/index.php/about (300 inpatient beds; IIUM university hospital)"
+},
+{
+"name": "Hospital Jitra",
+"beds": "106",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Hospital Kuala Kubu Bharu",
+"beds": "150",
+"type": "Government",
+"verified": "official",
+"source": "jknselangor.moh.gov.my/hkkb (150 beds; 120 operating beds 2022)"
+},
+{
+"name": "KPJ Perlis Specialist Hospital",
+"beds": "21",
+"type": "Private",
+"verified": "official",
+"source": "KPJ annual report 2018 (21 beds at opening)"
+},
+{
+"name": "Bukit Tinggi Medical Centre",
+"beds": "171",
+"type": "Private",
+"verified": "other",
+"source": "Selangor tourism listing; Wikipedia (formerly Manipal Hospitals Klang)"
+},
+{
+"name": "Jesselton Medical Centre",
+"beds": "72",
+"type": "Private",
+"verified": "other",
+"source": "malaysia-asia.my guide (72 beds)"
+},
+{
+"name": "St. Luke's Medical Center",
+"beds": "500",
+"type": "Private",
+"verified": "news",
+"source": "BusinessWorld / Tribune 2024 (Quezon City, about 500 beds)"
+},
+{
+"name": "Hospital Beaufort",
+"beds": "275",
+"type": "Government",
+"verified": "official",
+"source": "Sabah State Health Department statistics 2019 (275 official beds)"
+},
+{
+"name": "Makati Medical Center",
+"beds": "600",
+"type": "Private",
+"verified": "official",
+"source": "makatimed.net.ph (PhilHealth Level 3, 600-bed count)"
+},
+{
+"name": "Hospital Sipitang",
+"beds": "93",
+"type": "Government",
+"verified": "official",
+"source": "Sabah State Health Department statistics 2019 (93 official beds)"
+},
+{
+"name": "Asian Hospital and Medical Center",
+"beds": "219",
+"type": "Private",
+"verified": "news",
+"source": "Rappler (219-bed tertiary hospital)"
+},
+{
+"name": "Bumrungrad Hospital",
+"beds": "580",
+"type": "Private",
+"verified": "official",
+"source": "bumrungrad.com factsheet (580 inpatient beds)"
+},
+{
+"name": "Johns Hopkins Singapore International Medical Centre",
+"beds": "30",
+"type": "Private",
+"verified": "closed",
+"source": "Closed in 2017 (had 30 inpatient beds)"
+},
+{
+"name": "Mount Elizabeth Novena Hospital",
+"beds": "333",
+"type": "Private",
+"verified": "news",
+"source": "Parkway press release 2012 (333 beds)"
+},
+{
+"name": "Kandang Kerbau Women's and Children Hospital",
+"beds": "830",
+"type": "Government",
+"verified": "official",
+"source": "kkh.com.sg/about-kkh – same as KK Women's and Children's Hospital"
+},
+{
+"name": "Institute of Mental Health , Woodbridge Hospital",
+"beds": "2000",
+"type": "Government",
+"verified": "official",
+"source": "nhghealth.com.sg/imh (2,000 beds, 50 wards)"
+},
+{
+"name": "Optimax Hospital Penang",
+"beds": "",
+"type": "Private",
+"verified": "not-found",
+"source": "Eye specialist hospital; no bed count published"
+},
+{
+"name": "Hospital Banting",
+"beds": "189",
+"type": "Government",
+"verified": "official",
+"source": "JKN Selangor statistics 2022 (189 operating beds)"
+},
+{
+"name": "Hospital Sungai Buloh",
+"beds": "1037",
+"type": "Government",
+"verified": "other",
+"source": "clinicalresearch.my (Wikipedia says 620)"
+},
+{
+"name": "Hospital Tanjong Karang",
+"beds": "150",
+"type": "Government",
+"verified": "news",
+"source": "Malay Mail Sep 2022 (new 150-bed minor specialist hospital)"
+},
+{
+"name": "Hospital Tengku Ampuan Jemaah",
+"beds": "93",
+"type": "Government",
+"verified": "official",
+"source": "jknselangor.moh.gov.my/htaj (93 beds; JKN 2022 stats agree)"
+},
+{
+"name": "Normah Medical Specialist Centre",
+"beds": "93",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "International Specialist Eye Centre",
+"beds": "130",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "National Dental Centre Singapore",
+"beds": "",
+"type": "Government",
+"verified": "not-a-hospital",
+"source": "Dental centre (public, SingHealth); no inpatient beds"
+},
+{
+"name": "National Cancer Centre Singapore",
+"beds": "",
+"type": "Government",
+"verified": "not-found",
+"source": "Mainly outpatient; no inpatient bed count published"
+},
+{
+"name": "Hospital Sibu",
+"beds": "662",
+"type": "Government",
+"verified": "official",
+"source": "jknsarawak.moh.gov.my/hsibu hospital profile 2024 (662 official beds)"
+},
+{
+"name": "Pantai Hospital Ipoh",
+"beds": "225",
+"type": "Private",
+"verified": "official",
+"source": "pantai.com.my/ipoh (225 licensed beds)"
+},
+{
+"name": "Sultanah Aminah Hospital",
+"beds": "1206",
+"type": "Government",
+"verified": "news",
+"source": "bernama.com (2025)"
+},
+{
+"name": "Columbia Asia Hospital Seremban",
+"beds": "114",
+"type": "Private",
+"verified": "official",
+"source": "columbiaasia.com Jul 2025 (114 beds; MOH list agrees)"
+},
+{
+"name": "King Fahd Military Medical Complex",
+"beds": "350",
+"type": "Government",
+"verified": "other",
+"source": "recruitment listing (350-bed; other sources say 300-400)"
+},
+{
+"name": "Hospital queen elizabeth",
+"beds": "779",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "National Guard Hospital Riyadh",
+"beds": "1973",
+"type": "Government",
+"verified": "other",
+"source": "Saudipedia 2021 (King Abdulaziz Medical City Riyadh – same as KAMC Riyadh)"
+},
+{
+"name": "Hospital Al - Ahsa",
+"beds": "250",
+"type": "Private",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "King Abdul Aziz Hospital, Al Ahsa",
+"beds": "270",
+"type": "Government",
+"verified": "official",
+"source": "mngha.med.sa Al Ahsa nursing page (270 inpatient beds, 238 operational)"
+},
+{
+"name": "Sunway Medical Velocity Centre",
+"beds": "323",
+"type": "Private",
+"verified": "official",
+"source": "sunwaymedical.com/expansion-plans (323 beds)"
+},
+{
+"name": "Hospital Bintulu",
+"beds": "302",
+"type": "Government",
+"verified": "official",
+"source": "Bintulu Hospital annual report 2024 (302 beds)"
+},
+{
+"name": "Ferrer Park Hospital",
+"beds": "154",
+"type": "Private",
+"verified": "official",
+"source": "farrerpark.com (MOH-licensed for 154 beds) – same as Farrer Park Hospital"
+},
+{
+"name": "Malacca General Hospital",
+"beds": "806",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia (806 beds, 17 wards)"
+},
+{
+"name": "KPJ Johor Specialist Hospital",
+"beds": "268",
+"type": "Private",
+"verified": "official",
+"source": "MOH Malaysia private hospital list 2022 (268 beds)"
+},
+{
+"name": "Hospital Sultan Ismail",
+"beds": "704",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia (704 beds)"
+},
+{
+"name": "London Bridge Hospital",
+"beds": "191",
+"type": "Private",
+"verified": "official",
+"source": "CQC inspection summary (191 beds in total)"
+},
+{
+"name": "King Abdullah Medical City",
+"beds": "1500",
+"type": "Government",
+"verified": "other",
+"source": "Saudipedia Oct 2025 (Makkah, 1,500 beds)"
+},
+{
+"name": "Sabah Women and Children Hospital",
+"beds": "678",
+"type": "Government",
+"verified": "news",
+"source": "Daily Express 2023 (678 existing beds; 458 more planned)"
+},
+{
+"name": "Prince Mohammed Bin Abdulaziz Hospital (Riyadh)",
+"beds": "500",
+"type": "Government",
+"verified": "official",
+"source": "Saudi MOH news 2013 (Riyadh, 500 beds) – database row was mislabelled as Sabah Women and Children Hospital"
+},
+{
+"name": "King Abdulaziz National Guard Hospital",
+"beds": "270",
+"type": "Government",
+"verified": "official",
+"source": "mngha.med.sa Al Ahsa (270 inpatient beds) – same as King Abdul Aziz Hospital, Al Ahsa"
+},
+{
+"name": "Al - Noor Specialist Hospital",
+"beds": "500",
+"type": "Government",
+"verified": "official",
+"source": "Saudi MOH Hajj notice 2023 (500 beds)"
+},
+{
+"name": "Najran Armed Forces Hospital",
+"beds": "160",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Hospital Tuanku Jaafar Seremban",
+"beds": "1143",
+"type": "Government",
+"verified": "other",
+"source": "Wikipedia; clinicalresearch.my (1,143 beds)"
+},
+{
+"name": "Columbia Asia Hospital Miri",
+"beds": "60",
+"type": "Private",
+"verified": "news",
+"source": "Borneo Post 2018 (new hospital: 60 beds; now Selesa Pacific Hospital since Nov 2024)"
+},
+{
+"name": "Sheikh Khalifa Medical City",
+"beds": "441",
+"type": "Government",
+"verified": "official",
+"source": "seha.ae (441-bed acute care hospital; public SEHA hospital)"
+},
+{
+"name": "Hospital Tunku Azizah",
+"beds": "600",
+"type": "Government",
+"verified": "db",
+"source": "Our hospital list (not verified on an official site)"
+},
+{
+"name": "Al Khor Hospital",
+"beds": "115",
+"type": "Government",
+"verified": "official",
+"source": "hamad.qa Al Khor Hospital About (115-bed general hospital)"
+},
+{
+"name": "King Faisal Specialist Hospital & Referral Center",
+"beds": "400",
+"type": "Government",
+"verified": "official",
+"source": "kfshrc.edu.sa news Jun 2026 (Madinah, 400 beds)"
+},
+{
+"name": "Putrajaya Hospital",
+"beds": "605",
+"type": "Government",
+"verified": "news",
+"source": "The Star Apr 2023 (Deputy Health Minister: 605 beds)"
+},
+{
+"name": "Pantai Hospital Cheras",
+"beds": "127",
+"type": "Private",
+"verified": "official",
+"source": "pantai.com.my/cheras/about-us (127-bed hospital)"
+},
+{
+"name": "Alexandra Hospital",
+"beds": "326",
+"type": "Government",
+"verified": "news",
+"source": "Hospital Management 2024 (326-bed hospital; redevelopment to ~1,300)"
+},
+{
+"name": "Miri General Hospital",
+"beds": "349",
+"type": "Government",
+"verified": "official",
+"source": "jknsarawak.moh.gov.my/hmiri (349 beds; new 328-bed block opening in stages)"
+},
+{
+"name": "Hospital Raja Permaisuri Bainun",
+"beds": "1394",
+"type": "Government",
+"verified": "news",
+"source": "NST Feb 2024 (1,394 beds)"
+},
+{
+"name": "Pantai Hospital Klang",
+"beds": "105",
+"type": "Private",
+"verified": "official",
+"source": "pantai.com.my/klang (105 licensed beds)"
+},
+{
+"name": "KPJ Sentosa",
+"beds": "90",
+"type": "Private",
+"verified": "other",
+"source": "my1health.com directory (90 operational beds)"
+},
+{
+"name": "KPJ Rawang Specialist",
+"beds": "159",
+"type": "Private",
+"verified": "official",
+"source": "KPJ annual report 2014 (159 beds)"
+},
+{
+"name": "Mount Miriam Cancer Hospital",
+"beds": "40",
+"type": "Private",
+"verified": "other",
+"source": "Wikipedia (40 beds; non-profit)"
+},
+{
+"name": "Sarawak General Hospital",
+"beds": "1000",
+"type": "Government",
+"verified": "news",
+"source": "2024 report (around 1,000 beds; Wikipedia: 1,005 in 2012)"
+},
+{
+"name": "Sibu Hospital",
+"beds": "662",
+"type": "Government",
+"verified": "official",
+"source": "jknsarawak.moh.gov.my/hsibu hospital profile 2024 (662 official beds) – same as Hospital Sibu"
+},
+{
+"name": "King Abdullah Specialized Children's Hospital (KASCH)",
+"beds": "600",
+"type": "Government",
+"verified": "official",
+"source": "Saudi official media centre; mngha.med.sa (600 beds; MNGHA project list: 542)"
+},
+{
+"name": "KPJ Bandar Dato' Onn Specialist Hospital",
+"beds": "90",
+"type": "Private",
+"verified": "news",
+"source": "Hospital Management Jun 2024 (90 beds; expanding to 150)"
+},
+{
+"name": "Hospital Queen Elizabeth II",
+"beds": "",
+"type": "Government",
+"verified": "not-found",
+"source": "No current official count found"
+},
+{
+"name": "King Khaled Eye Specialist Hospital",
+"beds": "250",
+"type": "Government",
+"verified": "other",
+"source": "Saudipedia (2022 statistics: about 250 beds)"
+},
+{
+"name": "HUMS",
+"beds": "400",
+"type": "Government",
+"verified": "official",
+"source": "hums.ums.edu.my (400-bed university hospital, opening in stages)"
+},
+{
+"name": "Hospital Mesra Bukit Padang",
+"beds": "",
+"type": "Government",
+"verified": "not-found",
+"source": "Psychiatric hospital; no bed count found"
+},
+{
+"name": "KPJ Kuching Specialist Hospital",
+"beds": "150",
+"type": "Private",
+"verified": "news",
+"source": "Sarawak Tribune (new building: 150 beds; old hospital had 70)"
+},
+{
+"name": "KAMC Jeddah",
+"beds": "751",
+"type": "Government",
+"verified": "official",
+"source": "mngha.med.sa Jeddah (751-bed capacity)"
+},
+{
+"name": "Pusrawi Hospital",
+"beds": "90",
+"type": "Private",
+"verified": "other",
+"source": "mycen.com.my directory – same as Hospital Pusrawi"
+},
+{
+"name": "KPJ Kajang Specialist Hospital",
+"beds": "132",
+"type": "Private",
+"verified": "other",
+"source": "mestogo directory (132 beds)"
+},
+{
+"name": "Kajang Plaza Medical Centre",
+"beds": "30",
+"type": "Private",
+"verified": "other",
+"source": "Selangor tourism listing (30 beds)"
+},
+{
+"name": "Mawar Medical Centre",
+"beds": "97",
+"type": "Private",
+"verified": "news",
+"source": "Matrix Concepts report (grew from 28 to 97 beds; 109 planned)"
+},
+{
+"name": "Hospital Taiping",
+"beds": "600",
+"type": "Government",
+"verified": "news",
+"source": "The Star Nov 2025 (over 600 beds)"
+},
+{
+"name": "KMI Kuantan Medical Centre",
+"beds": "155",
+"type": "Private",
+"verified": "other",
+"source": "terengganu-inc.com (155 single-bed rooms + 12 ICU/HDU + 6 NICU)"
+},
+{
+"name": "Hospital Port Dickson",
+"beds": "113",
+"type": "Government",
+"verified": "news",
+"source": "Malay Mail 2018 (113 beds)"
+},
+{
+"name": "KPJ Sabah Specialist Hospital",
+"beds": "245",
+"type": "Private",
+"verified": "other",
+"source": "Wikipedia (245 beds; KPJ reports say 250-282)"
+},
+{
+"name": "KPJ Seremban Specialist Hospital",
+"beds": "206",
+"type": "Private",
+"verified": "official",
+"source": "MOH Malaysia private hospital list 2022 (206 beds)"
+}
+]

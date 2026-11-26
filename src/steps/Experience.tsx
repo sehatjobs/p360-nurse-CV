@@ -4,6 +4,7 @@ import { AREAS, COUNTRIES, HOSPITAL_TYPES, NOTICE_PERIODS, POSITIONS } from '../
 import { jobDuration, jobPeriod, sortJobsNewestFirst, totalExperience } from '../lib/cv'
 import { move, uid } from '../lib/form'
 import { findGaps } from '../lib/gaps'
+import { findHospital, sourceLabel } from '../lib/hospitals'
 import { useRowCounts } from '../review/flags'
 import type { Job } from '../types'
 import type { StepProps } from './types'
@@ -85,6 +86,7 @@ export default function Experience({ form, update, errors }: StepProps) {
                 <Field label="Name of employer" id={`job-emp-${j.id}`} required error={i === 0 ? errors.jobEmployer : undefined}>
                   <TextInput id={`job-emp-${j.id}`} value={j.employer} placeholder="e.g. Hospital Sultanah Aminah" onValue={(v) => setJob(j.id, { employer: v })} />
                 </Field>
+                <HospitalHint job={j} onUse={(patch) => setJob(j.id, patch)} />
                 <div className="grid-2">
                   <Field label="Bed capacity" id={`job-beds-${j.id}`}>
                     <TextInput id={`job-beds-${j.id}`} inputMode="numeric" value={j.beds} onValue={(v) => setJob(j.id, { beds: v })} />
@@ -161,5 +163,22 @@ function RowBadges({ rowId }: { rowId: string }) {
       {flags > 0 && <span className="pill flag-pill">⚠ {flags} to check</span>}
       {missing > 0 && <span className="pill miss-pill">{missing} missing</span>}
     </span>
+  )
+}
+
+/** "From our hospital list" – bed capacity and type the recruiter can add with one click. Never filled in by itself. */
+function HospitalHint({ job, onUse }: { job: Job; onUse: (patch: Partial<Job>) => void }) {
+  const h = findHospital(job.employer)
+  if (!h || (job.beds === h.beds && job.type === h.type)) return null
+  return (
+    <div className="q-suggest">
+      <span>
+        From our hospital list: <strong>{[h.beds && `${h.beds} beds`, h.type].filter(Boolean).join(' · ')}</strong>{' '}
+        <span className="hint">({h.name} – {sourceLabel(h)})</span>
+      </span>
+      <button type="button" className="btn btn-secondary btn-sm" onClick={() => onUse({ beds: h.beds || job.beds, type: h.type || job.type })}>
+        Use this
+      </button>
+    </div>
   )
 }

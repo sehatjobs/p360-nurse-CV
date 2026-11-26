@@ -8,6 +8,7 @@ import { sortJobsNewestFirst } from './cv'
 import { formatMonth, formatPeriod } from './dates'
 import { uid } from './form'
 import { findGaps } from './gaps'
+import { findHospital, sourceLabel } from './hospitals'
 import { SCREEN } from './screens'
 
 export type Kind =
@@ -36,6 +37,8 @@ export interface Question {
   hint?: string
   /** Save when the recruiter leaves the box, not on every key (e.g. a comma-separated list). */
   commitOnBlur?: boolean
+  /** A value the recruiter can add with one click (e.g. bed capacity from our hospital list). */
+  suggestion?: { value: string; note: string }
 }
 
 const opts = (list: string[]) => list.map((o) => ({ label: o, value: o }))
@@ -137,6 +140,13 @@ export function callGuide(form: FormData, now = new Date()): Question[] {
     if (!j.employer.trim()) jq('emp', 'employer', 'Name of the employer?', 'Employer name:', { type: 'text' })
     jq('beds', 'beds', 'What is the bed capacity of the hospital?', 'Bed capacity of the hospital:', { type: 'text', placeholder: 'e.g. 600' })
     jq('type', 'type', 'What type of hospital is it?', 'Type of hospital (government/private):', { type: 'text', list: HOSPITAL_TYPES, placeholder: 'e.g. Government' })
+    // Our hospital list often knows these when the CV doesn't: offer them, never fill them in by ourselves.
+    const known = findHospital(j.employer)
+    if (known) {
+      const [bedsQ, typeQ] = [q[q.length - 2], q[q.length - 1]]
+      if (known.beds) bedsQ.suggestion = { value: known.beds, note: `${known.name} – ${sourceLabel(known)}` }
+      if (known.type) typeQ.suggestion = { value: known.type, note: `${known.name}` }
+    }
     jq('area', 'area', 'Which area/unit do you work in?', 'Area of exposure (ward/unit):', { type: 'text', placeholder: 'e.g. ICU' })
     if (!j.position.trim()) jq('pos', 'position', 'What is your position?', 'Position:', { type: 'text', placeholder: 'e.g. Staff Nurse' })
     jq('from', 'from', 'When did you start?', `Start date ${DATE_ASK}:`, { type: 'date' })

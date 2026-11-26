@@ -86,6 +86,12 @@ function QuestionCard({ q, form, update, flags, dismissFlag, sources, onOpenForm
         </div>
       )}
       <Answer q={q} id={inputId} value={value} set={set} onOpen={() => onOpenForm(q.screen, q.fieldId)} />
+      {q.suggestion && value.trim() !== q.suggestion.value && (
+        <div className="q-suggest">
+          <span>From our hospital list: <strong>{q.suggestion.value}</strong> <span className="hint">({q.suggestion.note})</span></span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => set(q.suggestion!.value)}>{value.trim() ? 'Replace with this' : 'Use this'}</button>
+        </div>
+      )}
       <div className="q-foot">
         {q.kind.type === 'date' && value ? <span>On the CV: <strong>{formatDMY(value)}</strong>. </span> : null}
         {isAnswered && source === 'cv' && 'Pre-filled from the uploaded CV. '}
