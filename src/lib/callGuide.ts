@@ -115,8 +115,12 @@ export function callGuide(form: FormData, now = new Date()): Question[] {
   reg('reg-no', 'regNo', 'What is your registration number?', 'Nursing board registration no.:', { type: 'text', placeholder: 'e.g. R/12345' })
   reg('reg-date', 'regDate', 'When did you register?', `Registration date ${DATE_ASK}:`, { type: 'date' }, 'Employment gaps are counted from this date.')
   reg('reg-validity', 'validity', 'What is the validity period of your registration?', 'Registration validity period:', { type: 'text', placeholder: 'e.g. Lifetime' })
-  reg('apc-no', 'apcNo', 'What is your APC registration number?', 'APC registration no.:', { type: 'text' })
-  reg('apc-status', 'status', 'What is the status of your APC?', 'APC status:', { type: 'text', placeholder: 'e.g. Can receive on last working day' })
+  // The APC has no number of its own: it is valid for one calendar year (1 Jan – 31 Dec), so only its status is asked.
+  const year = now.getFullYear()
+  reg('apc-status', 'status', `Is your APC active for ${year}?`, `Is your APC active for ${year} (Yes/No):`, {
+    type: 'select',
+    options: [{ label: `Yes – active for ${year}`, value: `Active for ${year}` }, { label: `No – not active for ${year}`, value: `Not active for ${year}` }],
+  })
 
   const X = 'Experience summary'
   const jobs = sortJobsNewestFirst(form.jobs.filter((j) => j.position.trim() || j.employer.trim()), now)

@@ -15,6 +15,8 @@ export interface Env {
 
 export interface ExtractRequest {
   action?: 'check' | 'extract'
+  /** 'extra' = a supporting document (screenshot, certificate…) for a candidate whose CV was already read. */
+  purpose?: 'cv' | 'extra'
   file?: { name?: string; kind: 'pdf' | 'image' | 'text'; mediaType?: string; data: string }
 }
 
@@ -125,7 +127,7 @@ export async function handle(req: Request, env: Env): Promise<Response> {
             // grammar is too large"). The schema goes in the system prompt instead, and the browser checks every value.
             output_config: { effort: 'medium' },
             system: `${SYSTEM_PROMPT}\n\nReturn one JSON object that matches this JSON Schema exactly (every key present), and nothing else:\n${JSON.stringify(EXTRACTION_SCHEMA)}`,
-            messages: [{ role: 'user', content: [contentFor(file), { type: 'text', text: USER_PROMPT(fileName) }] }],
+            messages: [{ role: 'user', content: [contentFor(file), { type: 'text', text: USER_PROMPT(fileName, body.purpose === 'extra') }] }],
           },
           { signal: req.signal },
         )

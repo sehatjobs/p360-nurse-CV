@@ -1,4 +1,6 @@
-import { Field, FlexDate, TextInput } from '../components/ui'
+import { Choice, Field, FlexDate, TextInput } from '../components/ui'
+
+const YEAR = new Date().getFullYear()
 import { MNB_NAME } from '../extraction/toForm'
 import type { Registration as RegT } from '../types'
 import type { StepProps } from './types'
@@ -23,12 +25,14 @@ export default function Registration({ form, update }: StepProps) {
         <FlexDate id="reg-date" label="Registration date" fromYear={1975} value={r.regDate} onChange={(v) => set({ regDate: v })} />
       </Field>
       <div className="grid-2">
-        <Field label="APC registration no." id="apc-no">
-          <TextInput id="apc-no" value={r.apcNo} onValue={(v) => set({ apcNo: v })} />
+        <Field label={`APC status (${YEAR})`} id="apc-status" hint="The APC has no number: it is valid for one calendar year.">
+          <Choice id="apc-status" options={[`Active for ${YEAR}`, `Not active for ${YEAR}`]} value={r.status} onChange={(v) => set({ status: v })} />
         </Field>
-        <Field label="Status" id="apc-status">
-          <TextInput id="apc-status" value={r.status} placeholder="e.g. Can receive on last working day" onValue={(v) => set({ status: v })} />
-        </Field>
+        {r.apcNo && (
+          <Field label="APC registration no. (from the CV)" id="apc-no">
+            <TextInput id="apc-no" value={r.apcNo} onValue={(v) => set({ apcNo: v })} />
+          </Field>
+        )}
       </div>
       <datalist id="boards"><option value={MNB_NAME} /></datalist>
     </>

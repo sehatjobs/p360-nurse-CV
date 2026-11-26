@@ -6,6 +6,7 @@ import { RECRUITERS } from './data/options'
 import { normalizeForm } from './lib/form'
 import type { Flag } from './extraction/toForm'
 import type { Previous } from './lib/lookup'
+import type { ExtraDoc } from './review/AddDocuments'
 import type { FormData } from './types'
 
 export interface Session {
@@ -49,6 +50,8 @@ export interface Candidate {
   fileHash?: string
   /** The latest CV already made from this same file, when there is one. */
   previous?: Previous
+  /** Extra documents read for this CV (screenshots, certificates…). */
+  extraDocs?: ExtraDoc[]
 }
 
 const SESSION_KEY = 'p360cv:session'

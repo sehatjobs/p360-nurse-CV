@@ -44,8 +44,9 @@ export async function extract(
   file: Prepared & { name: string },
   onProgress: (chars: number) => void,
   signal?: AbortSignal,
+  purpose: 'cv' | 'extra' = 'cv',
 ): Promise<unknown> {
-  const res = await post(passcode, { action: 'extract', file }, signal)
+  const res = await post(passcode, { action: 'extract', purpose, file }, signal)
   const reader = res.body!.getReader()
   const decoder = new TextDecoder()
   let buffer = ''

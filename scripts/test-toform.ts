@@ -59,11 +59,11 @@ check('answering a reference in the call guide adds it', withRef.references.leng
 
 const { items } = findMissing(fresh, NOW)
 const asks = items.map((i) => i.question)
-check('missing: validity, APC status, 3rd dose, 2nd reference', ['Registration validity period:', 'APC status:', '3rd dose – vaccine name:', 'Reference 2 – complete name:'].every((x) => asks.includes(x)))
+check('missing: validity, APC status, 3rd dose, 2nd reference', ['Registration validity period:', `Is your APC active for ${NOW.getFullYear()} (Yes/No):`, '3rd dose – vaccine name:', 'Reference 2 – complete name:'].every((x) => asks.includes(x)))
 check('nothing asked that we have (religion, height)', !asks.includes('Religion:') && !asks.includes('Height (cm):'))
 check('missing: gap question', items.some((i) => i.section === 'Gaps in employment'))
 const msg = whatsappMessage(fresh, items, 'Anis')
-check('WhatsApp message greets, asks and signs off as P360', msg.startsWith('Hi Siti, this is Anis from People360 (P360)') && msg.includes('APC status: ') && msg.endsWith('P360 Team'), `\n${msg.split('\n').slice(0, 8).join('\n')}`)
+check('WhatsApp message greets, asks and signs off as P360', msg.startsWith('Hi Siti, this is Anis from People360 (P360)') && msg.includes('APC active for') && msg.endsWith('P360 Team'), `\n${msg.split('\n').slice(0, 8).join('\n')}`)
 check('phone → wa.me number (first of two)', waNumber('012-345 6789, 019-876 5432') === '60123456789' && waNumber('+65 8123 4567') === '6581234567')
 
 const f2 = toForm(sitiAminah).form
@@ -71,4 +71,26 @@ const fromCv = fieldValues(f2)
 f2.personal.weight = '56'
 const src = sourcesOf(f2, fromCv)
 check('CV values marked "From CV", changed ones "Added by you"', src.fullName === 'cv' && src.weight === 'recruiter' && !src['reg-validity'])
+check('APC: no number asked, status is Active / Not active for the year', !ids.includes('apc-no') && JSON.stringify(qs.find((q) => q.id === 'apc-status')!.kind).includes(`Active for ${NOW.getFullYear()}`))
+
+// Extra documents: fill only empty fields; differences are flagged, never overwritten.
+const { mergeDocument } = await import('../src/lib/merge.ts')
+const base = toForm(sitiAminah).form
+const doc = toForm({
+  personal: { fullName: 'Siti Aminah', religion: 'Islam', weight: '60', languages: ['Tamil'] },
+  passport: { dateOfExpiry: '2031-01-09' },
+  registration: { status: 'Active for 2026' },
+  jobs: [
+    { employer: 'Hospital Sultanah Aminah, Johor Bahru', beds: '1000', duties: ['Care for ventilated and critically ill patients', 'Prepare ICU admissions'] },
+    { employer: 'Hospital Pakar Sultanah Fatimah', position: 'Staff Nurse', from: '2014-08', to: '2015-04' },
+  ],
+  covid: [{ vaccine: 'Pfizer', date: '2021-06-10' }, { vaccine: '', date: '' }, { vaccine: 'Moderna', date: '2022-01-15' }],
+}).form
+const m = mergeDocument(base, doc, 'WA screenshot.png')
+check('empty fields filled from the document', m.form.passport.dateOfExpiry === '2031-01-09' && m.form.registration.status === 'Active for 2026' && m.form.covid[2].vaccine === 'Moderna')
+check('different value not overwritten, flagged on the right field', m.form.personal.weight === '55' && m.flags.some((f) => f.fieldId === 'weight' && f.reason.includes('“60”')))
+check('same job matched: new duty added, different beds flagged', m.form.jobs[0].duties.length === 3 && m.form.jobs[0].beds === '989' && m.flags.some((f) => f.fieldId === `job-beds-${m.form.jobs[0].id}`))
+check('new job and language added', m.form.jobs.length === 4 && m.form.personal.languages.includes('Tamil'))
+check('original form untouched', base.jobs.length === 3 && base.passport.dateOfExpiry === '')
+check('name written differently is flagged, not changed', m.form.personal.fullName === 'Siti Aminah binti Ahmad' && m.flags.some((f) => f.fieldId === 'fullName'))
 if (failed) process.exit(1)

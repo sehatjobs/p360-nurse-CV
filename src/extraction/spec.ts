@@ -99,8 +99,8 @@ export const EXTRACTION_SCHEMA = obj({
       regNo: str(),
       regDate: str(DATE),
       validity: str('Validity period, only as written, e.g. "Lifetime"'),
-      apcNo: str('Annual Practising Certificate (APC) number'),
-      status: str('APC status, only as written'),
+      apcNo: str('Leave "": the APC has no number of its own'),
+      status: str('APC status: "Active for YYYY" when the CV shows a valid APC for a year (e.g. "APC 2026"), otherwise as written'),
     },
     'The main nursing registration',
   ),
@@ -167,7 +167,7 @@ Formats:
 - Write dates as YYYY-MM-DD when the day, month and year are all written; YYYY-MM when only the month and year are; YYYY when only the year is. Never add a day or month that isn't written. If the CV gives only an age instead of a date of birth, leave dob "" and add a note quoting it.
 - If a job is current ("Present", "to date", "current"), set present to true and to "".
 - Nursing board: "Malaysian Nursing Board", "Malaysia Nursing Board", "Lembaga Jururawat Malaysia", "Nursing Board Malaysia", "LJM" and "MNB" are all the same – use authority "Malaysian Nursing Board".
-- APC (Annual Practising Certificate): put its number in registration.apcNo.
+- APC (Annual Practising Certificate): it has no number of its own; it is valid for one calendar year. Leave registration.apcNo "" and put e.g. "Active for 2026" in registration.status when the CV shows the APC year.
 - Height and weight: digits only (convert feet/inches or pounds only if the CV gives no cm/kg, and add a lowConfidence entry).
 - Lists newest first. Keep duties close to the CV's wording; you may fix obvious typos and split long sentences into separate points, but add nothing.
 - Put anything useful that has no field (salary, certificates, awards) in notes.
@@ -177,5 +177,7 @@ lowConfidence: add an entry for every field you filled from text that was hard t
 
 notes: at most 8 short notes in plain English. If the file is not a CV, leave every field empty and say so in notes.`
 
-export const USER_PROMPT = (fileName: string) =>
-  `Fill in the form from this CV${fileName ? ` (file name: ${fileName})` : ''}. Return only the JSON.`
+export const USER_PROMPT = (fileName: string, extra = false) =>
+  extra
+    ? `This is an extra document for a candidate whose CV we already have${fileName ? ` (file name: ${fileName})` : ''}: for example a WhatsApp chat screenshot, a certificate, a passport or ID page, a registration or APC card, a vaccination record or another CV. Fill in the form with only what this document shows, and leave everything else empty. In a chat, use only what the candidate says about themselves. Return only the JSON.`
+    : `Fill in the form from this CV${fileName ? ` (file name: ${fileName})` : ''}. Return only the JSON.`

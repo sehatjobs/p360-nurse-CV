@@ -7,6 +7,7 @@ import { buildCv, cvFileName } from './lib/cv'
 import { findMissing, SCREEN } from './lib/missing'
 import { saveFile } from './lib/save'
 import { postToWebhook, WEBHOOK_URL } from './lib/webhook'
+import AddDocuments from './review/AddDocuments'
 import CallGuide from './review/CallGuide'
 import { FlagsContext } from './review/flags'
 import OriginalView from './review/OriginalView'
@@ -244,6 +245,7 @@ export default function Editor({ id, session, onBack }: { id: string; session: S
               ))}
             </nav>
             <div className="ed-panel" ref={panelRef}>
+              {tab === 'guide' && <AddDocuments c={c} passcode={session.passcode} updateC={updateC} />}
               {tab === 'guide' && (
                 <CallGuide
                   form={form}
