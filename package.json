@@ -1,0 +1,39 @@
+{
+  "name": "p360-cv-builder",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && tsc -p tsconfig.netlify.json && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "tsx scripts/test-toform.ts && tsx scripts/test-handler.ts && tsx scripts/test-docx.ts && tsx scripts/test-pdf.ts",
+    "samples": "python3 scripts/make_samples.py"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.10.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "docx": "^9.14.0",
+    "file-saver": "^2.0.5",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438",
+    "pdfmake": "^0.2.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@netlify/edge-functions": "^4.0.4",
+    "@types/file-saver": "^2.0.7",
+    "@types/node": "^24.19.2",
+    "@types/pdfmake": "^0.2.13",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "jszip": "^3.10.2",
+    "oxlint": "^1.88.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4"
+  }
+}

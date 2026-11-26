@@ -1,0 +1,27 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Make scenario "P360 CV Converter → Google Sheet": saves each CV to the submissions sheet and Drive folder.
+  VITE_SUBMIT_WEBHOOK_URL = "https://hook.us2.make.com/y2ao9ztwt72rjea891gpx2yloagj39sw"
+  # Drive folder "P360 – Converted CVs" (linked when an original is too big to save automatically).
+  VITE_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1t4fymG3q-DH6xhhaTrHwlOECL_0qVVbx"
+  # Secrets are NOT set here. Add them in Netlify: Site configuration → Environment variables:
+  #   ANTHROPIC_API_KEY  – the Claude API key
+  #   P360_PASSCODE      – the team passcode
+
+# The Claude call runs in an Edge Function (netlify/edge-functions/extract.ts) at /api/extract.
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Referrer-Policy = "same-origin"
+    X-Content-Type-Options = "nosniff"
