@@ -675,3 +675,11 @@ textarea.input { resize: vertical; field-sizing: content; min-height: 50px; line
 .cvp tr:hover .cvp-hide, .cvp h3:hover .cvp-hide, .cvp-hide:focus-visible { opacity: 1; }
 .hidden-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 13px; }
 .hidden-chip { border: 1px dashed var(--line); background: var(--orange-soft); border-radius: 999px; padding: 2px 10px; font-size: 13px; cursor: pointer; }
+.docs-box-wrap { margin-bottom: 14px; }
+.docs-box-wrap .docs-box { margin-bottom: 6px; }
+.docs-drop { cursor: pointer; transition: background .12s, border-color .12s; }
+.docs-drop:hover, .docs-drop.is-over { border-color: var(--orange); background: #fff1e3; }
+.docs-drop .hint { margin: 4px 0 0; font-size: 14px; }
+.docs-busy { margin: 8px 0 0; font-weight: 600; color: var(--orange-dark); }
+.docs-text-link { font-weight: 600; text-decoration: underline; background: none; border: 0; padding: 2px 0; cursor: pointer; color: var(--navy); }
+.docs-text { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
